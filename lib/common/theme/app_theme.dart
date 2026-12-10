@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 extension ColorOpacityScale on Color {
   Color get p100 => this;
@@ -41,7 +41,7 @@ class AppTheme {
       useMaterial3: true,
       colorScheme: colorScheme,
       scaffoldBackgroundColor:
-          AppColor.neutral, // default background for every Scaffold
+          AppColor.tertiary, // default background for every Scaffold
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColor.neutral.p80,

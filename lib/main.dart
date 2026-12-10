@@ -1,10 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hospital_app/features/auth/presentation/pages/main_screen_with_nav.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hospital_app/common/theme/app_theme.dart';
-import 'package:hospital_app/common/widgets/app_back_button.dart';
-import 'package:hospital_app/common/widgets/primary_button.dart';
-import 'package:hospital_app/common/widgets/social_auth_button.dart';
-import 'package:hospital_app/features/auth/presentation/widget/auth_form_field.dart';
-import 'package:hospital_app/features/auth/presentation/widget/requirements_list.dart';
 
 void main() {
   runApp(const MainApp());
@@ -15,57 +12,58 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      home: Scaffold(
-        body: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
-              child: PrimaryButton(
-                label: 'Sign Up',
-                onPressed: () {
-                  debugPrint('Sign Up button tapping');
-                },
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
-              child: SocialAuthButton(
-                label: 'Continue with google',
-                onPressed: () {
-                  debugPrint('Google button tapped');
-                },
-              ),
-            ),
-            AppBackButton(
-              onPressed: () {
-                debugPrint('Back button is tapping');
-              },
-            ),
-            Padding(
-              padding: const EdgeInsetsGeometry.symmetric(
-                horizontal: 12,
-                vertical: 16,
-              ),
-              child: const AuthFormField(
-                label: 'EMAIL',
-                hintText: 'you@example.com',
-                keyboardType: TextInputType.emailAddress,
-              ),
-            ),
-            Padding(
-              padding: EdgeInsetsGeometry.symmetric(
-                vertical: 16,
-                horizontal: 12,
-              ),
-              child: const RequirementsList(password: 'Abdt'),
-            ),
-          ],
-        ),
-      ),
+      routerConfig: _routes,
     );
   }
 }
+
+final _routes = GoRouter(
+  initialLocation: '/',
+  routes: [
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, navigationShell) {
+        return MainScreenWithNavBar(navigationShell: navigationShell);
+      },
+      branches: [
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/',
+              builder: (context, state) => const SafeArea(child: Text('Home')),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/packages',
+              builder: (context, state) =>
+                  const SafeArea(child: Text('Packages')),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/appointment',
+              builder: (context, state) =>
+                  const SafeArea(child: Text('Appointment')),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/profile',
+              builder: (context, state) =>
+                  const SafeArea(child: Text('Profile')),
+            ),
+          ],
+        ),
+      ],
+    )
+  ]
+);
