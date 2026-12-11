@@ -8,7 +8,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget? extraAction;
   final VoidCallback? onNotificationTap;
 
-  static const double _height = 68;
+  static const double _height = 58;
 
   const CustomAppBar({
     super.key,

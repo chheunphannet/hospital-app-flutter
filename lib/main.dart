@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:hospital_app/common/widgets/custom_app_bar.dart';
 import 'package:hospital_app/features/auth/presentation/pages/main_screen_with_nav.dart';
+import 'package:hospital_app/features/auth/presentation/pages/not_login_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:hospital_app/common/theme/app_theme.dart';
 
@@ -60,8 +61,7 @@ final _routes = GoRouter(
           routes: [
             GoRoute(
               path: '/profile',
-              builder: (context, state) =>
-                  const SafeArea(child: Text('Profile')),
+              builder: (context, state) => NotLoginPage(onPressed: () => {}),
             ),
           ],
         ),

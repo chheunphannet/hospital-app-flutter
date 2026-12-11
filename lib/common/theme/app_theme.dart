@@ -72,7 +72,10 @@ class AppTheme {
             borderRadius: BorderRadius.circular(20),
           ),
           elevation: 0,
+          shadowColor: Colors.transparent,
           textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+        ).copyWith(
+          elevation: const WidgetStatePropertyAll(0),
         ),
       ),
       dividerTheme: DividerThemeData(
