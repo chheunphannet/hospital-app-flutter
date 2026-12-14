@@ -1,7 +1,9 @@
 import 'package:hospital_app/common/network/api_client.dart';
+import 'package:hospital_app/common/network/api_exception.dart';
 import 'package:hospital_app/common/storage/token_storage.dart';
 import 'package:hospital_app/common/utils/device_info_service.dart';
 import 'package:hospital_app/features/auth/model/auth_result_model.dart';
+import 'package:hospital_app/features/auth/model/user.dart';
 
 abstract interface class AuthRepository{
   Future<AuthResultModel> register({required String email, required String password, String? phone});
@@ -55,4 +57,49 @@ class ApiAuthRepository implements AuthRepository{
     await _tokenStorage.saveSession(response);
     return response;
   }
+
+  Future<void> logout() async {
+    final refreshToken = await _tokenStorage.getRefreshToken();
+
+    try{
+      if(refreshToken != null && refreshToken.isNotEmpty){
+        await _apiClient.post(
+        '/auth/logout',
+        skipAuth: true,
+        data: {'refreshToken' : refreshToken}, 
+        parser: (_) {}, 
+        );
+      }
+    }catch (_){
+
+    }finally{
+      await _tokenStorage.clearSession();
+    }
+  }
+
+  Future<User?> restoreSession() async {
+    if(!await _tokenStorage.hasSession()){
+      return null;
+    }
+    try {
+      final userModel = await _apiClient.get(
+        '/users/profile', 
+        skipAuth: false,
+        parser: (user) => User.fromJson(Map<String, dynamic>.from(user as Map))
+      );
+
+      await _tokenStorage.saveUser(userModel);
+      return userModel;
+    } on ApiException catch (e){
+      if (e.code == 'CONNECTION_ERROR' || e.code == 'TIMEOUT') { //for offline or timeout get old user cache
+      return _tokenStorage.getCachedUser();
+      }
+
+      if(e.isUnauthorized){
+        await _tokenStorage.clearSession();
+      }
+    }
+    return null;
+  }
 }
+
