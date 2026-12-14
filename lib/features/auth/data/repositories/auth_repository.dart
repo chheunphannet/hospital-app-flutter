@@ -5,12 +5,21 @@ import 'package:hospital_app/common/utils/device_info_service.dart';
 import 'package:hospital_app/features/auth/model/auth_result_model.dart';
 import 'package:hospital_app/features/auth/model/user.dart';
 
-abstract interface class AuthRepository{
-  Future<AuthResultModel> register({required String email, required String password, String? phone});
-  Future<AuthResultModel> login({required String email, required String password});
+abstract interface class AuthRepository {
+  Future<AuthResultModel> register({
+    required String email,
+    required String password,
+    String? phone,
+  });
+  Future<AuthResultModel> login({
+    required String email,
+    required String password,
+  });
+  Future<void> logout();
+  Future<User?> restoreSession();
 }
 
-class ApiAuthRepository implements AuthRepository{
+class ApiAuthRepository implements AuthRepository {
   final ApiClient _apiClient;
   final TokenStorage _tokenStorage;
   final DeviceInfoService _deviceInfoService;
@@ -18,22 +27,27 @@ class ApiAuthRepository implements AuthRepository{
   ApiAuthRepository({
     required this._apiClient,
     required this._tokenStorage,
-    required this._deviceInfoService
+    required this._deviceInfoService,
   });
 
   @override
-  Future<AuthResultModel> register({required String email, required String password, String? phone}) async {
+  Future<AuthResultModel> register({
+    required String email,
+    required String password,
+    String? phone,
+  }) async {
     final deviceInfo = await _deviceInfoService.getDeviceInfo();
     final response = await _apiClient.post<AuthResultModel>(
-      '/auth/register', 
+      '/auth/register',
       skipAuth: true,
       data: {
         'email': email.trim(),
         'password': password,
-        if(phone != null && phone.trim().isNotEmpty) 'phone' : phone.trim(),
-        'deviceInfo' : deviceInfo
+        if (phone != null && phone.trim().isNotEmpty) 'phone': phone.trim(),
+        'deviceInfo': deviceInfo,
       },
-      parser: (data) => AuthResultModel.fromJson(Map<String, dynamic>.from(data as Map)),
+      parser: (data) =>
+          AuthResultModel.fromJson(Map<String, dynamic>.from(data as Map)),
     );
 
     await _tokenStorage.saveSession(response);
@@ -41,7 +55,10 @@ class ApiAuthRepository implements AuthRepository{
   }
 
   @override
-  Future<AuthResultModel> login({required String email, required String password}) async{
+  Future<AuthResultModel> login({
+    required String email,
+    required String password,
+  }) async {
     final deviceInfo = await _deviceInfoService.getDeviceInfo();
     final response = await _apiClient.post<AuthResultModel>(
       '/auth/login',
@@ -49,57 +66,59 @@ class ApiAuthRepository implements AuthRepository{
       data: {
         'email': email.trim(),
         'password': password,
-        'deviceInfo' : deviceInfo
+        'deviceInfo': deviceInfo,
       },
-      parser: (data) => AuthResultModel.fromJson(Map<String, dynamic>.from(data as Map))
+      parser: (data) =>
+          AuthResultModel.fromJson(Map<String, dynamic>.from(data as Map)),
     );
 
     await _tokenStorage.saveSession(response);
     return response;
   }
 
+  @override
   Future<void> logout() async {
     final refreshToken = await _tokenStorage.getRefreshToken();
 
-    try{
-      if(refreshToken != null && refreshToken.isNotEmpty){
+    try {
+      if (refreshToken != null && refreshToken.isNotEmpty) {
         await _apiClient.post(
-        '/auth/logout',
-        skipAuth: true,
-        data: {'refreshToken' : refreshToken}, 
-        parser: (_) {}, 
+          '/auth/logout',
+          skipAuth: true,
+          data: {'refreshToken': refreshToken},
+          parser: (_) {},
         );
       }
-    }catch (_){
-
-    }finally{
+    } catch (_) {
+    } finally {
       await _tokenStorage.clearSession();
     }
   }
 
+  @override
   Future<User?> restoreSession() async {
-    if(!await _tokenStorage.hasSession()){
+    if (!await _tokenStorage.hasSession()) {
       return null;
     }
     try {
       final userModel = await _apiClient.get(
-        '/users/profile', 
+        '/users/profile',
         skipAuth: false,
-        parser: (user) => User.fromJson(Map<String, dynamic>.from(user as Map))
+        parser: (user) => User.fromJson(Map<String, dynamic>.from(user as Map)),
       );
 
       await _tokenStorage.saveUser(userModel);
       return userModel;
-    } on ApiException catch (e){
-      if (e.code == 'CONNECTION_ERROR' || e.code == 'TIMEOUT') { //for offline or timeout get old user cache
-      return _tokenStorage.getCachedUser();
+    } on ApiException catch (e) {
+      if (e.code == 'CONNECTION_ERROR' || e.code == 'TIMEOUT') {
+        //for offline or timeout get old user cache
+        return _tokenStorage.getCachedUser();
       }
 
-      if(e.isUnauthorized){
+      if (e.isUnauthorized) {
         await _tokenStorage.clearSession();
       }
     }
     return null;
   }
 }
-
