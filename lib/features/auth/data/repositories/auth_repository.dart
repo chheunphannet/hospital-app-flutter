@@ -4,6 +4,7 @@ import 'package:hospital_app/common/storage/token_storage.dart';
 import 'package:hospital_app/common/utils/device_info_service.dart';
 import 'package:hospital_app/features/auth/data/model/auth_result_model.dart';
 import 'package:hospital_app/features/auth/data/model/user.dart';
+import 'package:injectable/injectable.dart';
 
 abstract interface class AuthRepository {
   Future<AuthResultModel> register({
@@ -19,6 +20,7 @@ abstract interface class AuthRepository {
   Future<User?> restoreSession();
 }
 
+@LazySingleton(as: AuthRepository)
 class ApiAuthRepository implements AuthRepository {
   final ApiClient _apiClient;
   final TokenStorage _tokenStorage;

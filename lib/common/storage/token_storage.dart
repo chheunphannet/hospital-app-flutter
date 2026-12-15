@@ -3,10 +3,11 @@ import 'dart:convert';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hospital_app/features/auth/data/model/auth_result_model.dart';
 import 'package:hospital_app/features/auth/data/model/user.dart';
+import 'package:injectable/injectable.dart';
 
+@lazySingleton
 class TokenStorage {
-    TokenStorage({FlutterSecureStorage? storage})
-      : _storage = storage ?? const FlutterSecureStorage();
+    TokenStorage(this._storage);
 
     final FlutterSecureStorage _storage;
 

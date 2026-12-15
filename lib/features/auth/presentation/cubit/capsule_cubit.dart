@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hospital_app/features/auth/data/repositories/capsule_repository.dart';
 import 'package:hospital_app/features/auth/domain/entities/capsule_entity.dart';
+import 'package:injectable/injectable.dart';
 
 sealed class CapsuleState extends Equatable{
   const CapsuleState();
@@ -34,6 +35,7 @@ final class CapsuleError extends CapsuleState {
   List<Object?> get props => [message];
 }
 
+@injectable
 class CapsuleCubit extends Cubit<CapsuleState>{
   final CapsuleRepository capsuleRepository;
   CapsuleCubit(this.capsuleRepository) : super(const CapsuleInitial());

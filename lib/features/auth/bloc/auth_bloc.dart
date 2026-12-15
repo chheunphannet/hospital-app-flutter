@@ -2,7 +2,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hospital_app/features/auth/bloc/auth_event.dart';
 import 'package:hospital_app/features/auth/bloc/auth_state.dart';
 import 'package:hospital_app/features/auth/data/repositories/auth_repository.dart';
+import 'package:injectable/injectable.dart';
 
+@injectable
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthRepository _authRepository;
   AuthBloc({required this._authRepository}) : super(AuthInitial()) {

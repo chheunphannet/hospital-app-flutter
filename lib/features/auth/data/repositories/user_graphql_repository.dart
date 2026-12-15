@@ -2,6 +2,7 @@ import 'package:ferry/ferry.dart';
 import 'package:hospital_app/__generated__/schema.schema.gql.dart';
 import 'package:hospital_app/features/auth/data/graphql/__generated__/insert_users.req.gql.dart';
 import 'package:hospital_app/features/auth/domain/entities/user_entity.dart';
+import 'package:injectable/injectable.dart';
 
 abstract class UserGraphqlRepository {
   Future<UserEntity> createUser({
@@ -10,6 +11,7 @@ abstract class UserGraphqlRepository {
   });
 }
 
+@LazySingleton(as: UserGraphqlRepository)
 class UserGraphqlRepositoryImpl implements UserGraphqlRepository{
   final Client client;
   UserGraphqlRepositoryImpl(this.client);

@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hospital_app/common/network/graph_ql_client.dart';
-import 'package:hospital_app/features/auth/data/repositories/user_graphql_repository.dart';
+import 'package:hospital_app/common/di/get_it_init.dart';
 import 'package:hospital_app/features/auth/presentation/cubit/user_graphql_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,12 +7,9 @@ class InsertUserGraphqlPage extends StatelessWidget{
   const InsertUserGraphqlPage({super.key});
   @override
   Widget build(BuildContext context) {
-    return RepositoryProvider<UserGraphqlRepository>(
-      create: (_) => UserGraphqlRepositoryImpl(GraphQlClient.instant),
-      child: BlocProvider(
-        create: (context) => CreateUserCubit(context.read<UserGraphqlRepository>()),
-        child: _InsertUserGraphqlPage(),
-      ),
+    return BlocProvider(
+      create: (_) => getIt<CreateUserCubit>(),
+      child: _InsertUserGraphqlPage(),
     );
   }
 }

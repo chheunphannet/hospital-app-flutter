@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hospital_app/features/auth/data/repositories/user_graphql_repository.dart';
+import 'package:injectable/injectable.dart';
 import '../../domain/entities/user_entity.dart';
 
 sealed class CreateUserState extends Equatable {
@@ -31,6 +32,7 @@ final class CreateUserError extends CreateUserState {
   List<Object?> get props => [message];
 }
 
+@injectable
 class CreateUserCubit extends Cubit<CreateUserState> {
   final UserGraphqlRepository repository;
   CreateUserCubit(this.repository) : super(const CreateUserInitial());

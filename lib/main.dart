@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:hospital_app/common/di/get_it_init.dart';
 import 'package:hospital_app/common/widgets/custom_app_bar.dart';
 import 'package:hospital_app/features/auth/presentation/pages/graphql_postman_page.dart';
 import 'package:hospital_app/features/auth/presentation/pages/insert_user_graphql_page.dart';
@@ -7,7 +8,9 @@ import 'package:hospital_app/features/auth/presentation/pages/not_login_page.dar
 import 'package:material_ui/material_ui.dart';
 import 'package:hospital_app/common/theme/app_theme.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await configureInjection();
   runApp(const MainApp());
 }
 

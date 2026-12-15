@@ -1,13 +1,14 @@
 import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
 
+@lazySingleton
 class DeviceInfoService {
   final DeviceInfoPlugin _plugin;
   Map<String, String>? _cachedDeviceInfo;
 
-  DeviceInfoService({DeviceInfoPlugin? plugin})
-      : _plugin = plugin ?? DeviceInfoPlugin();
+  DeviceInfoService(this._plugin);
 
   /// Returns:
   /// {

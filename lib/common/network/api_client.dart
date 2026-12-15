@@ -1,36 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:hospital_app/common/network/api_exception.dart';
-import 'package:hospital_app/common/network/auth_interceptor.dart';
-import 'package:hospital_app/common/storage/token_storage.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:hospital_app/common/network/app_config.dart';
+import 'package:injectable/injectable.dart';
+
+@lazySingleton
 class ApiClient {
   final Dio _dio;
-  ApiClient({
-    required TokenStorage tokenStorage,
-    VoidCallback? onSessionExpired,
-    Dio? dio,
-  }) : _dio = dio ?? Dio(
-    BaseOptions(
-      baseUrl: AppConfig.baseUrl,
-      connectTimeout: const Duration(seconds: 10),
-      sendTimeout: const Duration(seconds: 10),
-      receiveTimeout: const Duration(seconds: 15),
-      headers: const {
-        'Content-Type' : 'application/json',
-        'Accept' : 'application/json',
-      }
-      )
-    )
-    {
-      _dio.interceptors.add(
-        AuthInterceptor(
-          tokenStorage: tokenStorage, 
-          baseUrl: AppConfig.baseUrl,
-          onSessionExpired: onSessionExpired
-        )
-      );
-    }
+  ApiClient(this._dio);
 
   Future<T> get<T>(
     String path, {

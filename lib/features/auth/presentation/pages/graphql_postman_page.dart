@@ -1,7 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hospital_app/common/network/graph_ql_client.dart';
-import 'package:hospital_app/features/auth/data/datasources/capsule_remote_data_source.dart';
-import 'package:hospital_app/features/auth/data/repositories/capsule_repository.dart';
+import 'package:hospital_app/common/di/get_it_init.dart';
 import 'package:hospital_app/features/auth/presentation/cubit/capsule_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,14 +8,10 @@ class CapsulesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return RepositoryProvider<CapsuleRepository>(
-      create: (_) => CapsuleRepositoryImpl(CapsuleRemoteDataSource(GraphQlClient.instant)),
-      child: BlocProvider(
-        create: (context) => CapsuleCubit(context.read<CapsuleRepository>()),
-        child: const GraphqlPostmanPage(),
-      ),
+    return BlocProvider(
+      create: (_) => getIt<CapsuleCubit>()..loadCapsules(),
+      child: const GraphqlPostmanPage(),
     );
-   
   }
 }
 
