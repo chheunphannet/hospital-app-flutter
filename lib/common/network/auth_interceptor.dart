@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:hospital_app/common/network/api_exception.dart';
 import 'package:hospital_app/common/storage/token_storage.dart';
 import 'package:hospital_app/common/utils/device_info_service.dart';
-import 'package:hospital_app/features/auth/model/auth_result_model.dart';
+import 'package:hospital_app/features/auth/data/model/auth_result_model.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AuthInterceptor extends QueuedInterceptor{

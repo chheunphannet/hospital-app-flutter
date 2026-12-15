@@ -2,8 +2,8 @@ import 'package:hospital_app/common/network/api_client.dart';
 import 'package:hospital_app/common/network/api_exception.dart';
 import 'package:hospital_app/common/storage/token_storage.dart';
 import 'package:hospital_app/common/utils/device_info_service.dart';
-import 'package:hospital_app/features/auth/model/auth_result_model.dart';
-import 'package:hospital_app/features/auth/model/user.dart';
+import 'package:hospital_app/features/auth/data/model/auth_result_model.dart';
+import 'package:hospital_app/features/auth/data/model/user.dart';
 
 abstract interface class AuthRepository {
   Future<AuthResultModel> register({

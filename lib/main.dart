@@ -1,5 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:hospital_app/common/widgets/custom_app_bar.dart';
+import 'package:hospital_app/features/auth/presentation/pages/graphql_postman_page.dart';
+import 'package:hospital_app/features/auth/presentation/pages/insert_user_graphql_page.dart';
 import 'package:hospital_app/features/auth/presentation/pages/main_screen_with_nav.dart';
 import 'package:hospital_app/features/auth/presentation/pages/not_login_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -43,8 +45,7 @@ final _routes = GoRouter(
           routes: [
             GoRoute(
               path: '/packages',
-              builder: (context, state) =>
-                  const SafeArea(child: Text('Packages')),
+              builder: (context, state) => const CapsulesPage(),
             ),
           ],
         ),
@@ -53,7 +54,7 @@ final _routes = GoRouter(
             GoRoute(
               path: '/appointment',
               builder: (context, state) =>
-                  const SafeArea(child: Text('Appointment')),
+                  const InsertUserGraphqlPage(),
             ),
           ],
         ),

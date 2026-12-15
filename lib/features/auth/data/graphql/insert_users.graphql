@@ -1,0 +1,10 @@
+mutation InsertUser($objects: [users_insert_input!]!){
+    insert_users(objects: $objects){
+        affected_rows # response effect rows
+        returning{
+            id,
+            name,
+            rocket
+        }
+    }
+}

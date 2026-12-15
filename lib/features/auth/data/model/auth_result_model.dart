@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:hospital_app/features/auth/model/user.dart';
+import 'package:hospital_app/features/auth/data/model/user.dart';
 
 class AuthResultModel extends Equatable {
   final User user;

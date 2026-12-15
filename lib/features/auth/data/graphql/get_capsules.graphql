@@ -1,0 +1,12 @@
+query GetCapsules($find: CapsulesFind, $limit: Int){
+    capsules(find: $find, limit: $limit){
+        id
+        type
+        status,
+        reuse_count,
+        missions {
+            name,
+            flight
+        }
+    }
+}

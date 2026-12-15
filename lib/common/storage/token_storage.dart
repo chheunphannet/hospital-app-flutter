@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:hospital_app/features/auth/model/auth_result_model.dart';
-import 'package:hospital_app/features/auth/model/user.dart';
+import 'package:hospital_app/features/auth/data/model/auth_result_model.dart';
+import 'package:hospital_app/features/auth/data/model/user.dart';
 
 class TokenStorage {
     TokenStorage({FlutterSecureStorage? storage})
