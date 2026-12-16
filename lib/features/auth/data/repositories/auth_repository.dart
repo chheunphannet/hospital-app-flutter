@@ -43,9 +43,9 @@ class ApiAuthRepository implements AuthRepository {
       '/auth/register',
       skipAuth: true,
       data: {
-        'email': email.trim(),
+        'email': email,
         'password': password,
-        if (phone != null && phone.trim().isNotEmpty) 'phone': phone.trim(),
+        if (phone != null && phone.isNotEmpty) 'phone': phone,
         'deviceInfo': deviceInfo,
       },
       parser: (data) =>

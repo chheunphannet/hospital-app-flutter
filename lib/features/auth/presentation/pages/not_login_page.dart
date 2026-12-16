@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:hospital_app/common/widgets/custom_app_bar.dart';
 import 'package:hospital_app/common/widgets/nav_botton_icon.dart';
 import 'package:hospital_app/common/widgets/primary_button.dart';
@@ -5,9 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:hospital_app/common/constants/app_icons.dart';
 import 'package:hospital_app/common/theme/app_theme.dart';
 class NotLoginPage extends StatelessWidget{
-  const NotLoginPage({super.key, required this.onPressed});
+  const NotLoginPage({super.key});
 
-  final VoidCallback onPressed;
   static const String _title = 'You are not signed in';
   static const String _subTitle = 'Sign in to manage your profile \nand appointments.';
 
@@ -62,7 +62,7 @@ class NotLoginPage extends StatelessWidget{
               padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
               child: PrimaryButton(
                 label: 'Sign In / Sign Up',
-                onPressed: onPressed,
+                onPressed: () => context.push('/login'),
                 backgroundColor: AppColor.primary.p60,
                 style: ElevatedButton.styleFrom(
                   side: const BorderSide(color: AppColor.primary, width: 1.2),

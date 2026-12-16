@@ -10,6 +10,8 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
+import 'dart:async' as _i687;
+
 import 'package:device_info_plus/device_info_plus.dart' as _i833;
 import 'package:dio/dio.dart' as _i361;
 import 'package:ferry/ferry.dart' as _i25;
@@ -58,8 +60,21 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i162.CapsuleRemoteDataSource>(
       () => _i162.CapsuleRemoteDataSource(gh<_i25.Client>()),
     );
+    gh.lazySingleton<_i687.StreamController<void>>(
+      () => registerModule.sessionExpiredController,
+      instanceName: 'sessionExpiredController',
+    );
     gh.lazySingleton<_i834.DeviceInfoService>(
       () => _i834.DeviceInfoService(gh<_i833.DeviceInfoPlugin>()),
+    );
+    gh.lazySingleton<_i361.Dio>(
+      () => registerModule.dio(
+        gh<_i525.TokenStorage>(),
+        gh<_i834.DeviceInfoService>(),
+        gh<_i687.StreamController<void>>(
+          instanceName: 'sessionExpiredController',
+        ),
+      ),
     );
     gh.lazySingleton<_i912.CapsuleRepository>(
       () => _i912.CapsuleRepositoryImpl(gh<_i162.CapsuleRemoteDataSource>()),
@@ -70,12 +85,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i534.CapsuleCubit>(
       () => _i534.CapsuleCubit(gh<_i912.CapsuleRepository>()),
     );
-    gh.lazySingleton<_i361.Dio>(
-      () => registerModule.dio(
-        gh<_i525.TokenStorage>(),
-        gh<_i834.DeviceInfoService>(),
-      ),
-    );
     gh.lazySingleton<_i905.ApiClient>(() => _i905.ApiClient(gh<_i361.Dio>()));
     gh.lazySingleton<_i633.AuthRepository>(
       () => _i633.ApiAuthRepository(
@@ -84,8 +93,13 @@ extension GetItInjectableX on _i174.GetIt {
         deviceInfoService: gh<_i834.DeviceInfoService>(),
       ),
     );
-    gh.factory<_i581.AuthBloc>(
-      () => _i581.AuthBloc(authRepository: gh<_i633.AuthRepository>()),
+    gh.singleton<_i581.AuthBloc>(
+      () => _i581.AuthBloc(
+        gh<_i633.AuthRepository>(),
+        gh<_i687.StreamController<void>>(
+          instanceName: 'sessionExpiredController',
+        ),
+      ),
     );
     return this;
   }

@@ -8,7 +8,9 @@ sealed class AuthEvent extends Equatable {
 }
 
 //triggered on app launch to restore an existing session.
-class AuthCheckRequested extends AuthEvent {}
+class AuthCheckRequested extends AuthEvent {
+  const AuthCheckRequested();
+}
 
 class AuthRegisterRequested extends AuthEvent {
   const AuthRegisterRequested({
@@ -32,4 +34,8 @@ class AuthLoginRequested extends AuthEvent {
 
   @override
   List<Object?> get props => [email, password];
+}
+
+class AuthLogoutRequested extends AuthEvent{
+  const AuthLogoutRequested();
 }

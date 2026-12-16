@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:ferry/ferry.dart';
@@ -24,6 +26,8 @@ abstract class RegisterModule {
   Dio dio(
     TokenStorage tokenStorage,
     DeviceInfoService deviceInfoService,
+    @Named('sessionExpiredController')
+    StreamController<void> sessionExpiredController,
   ) {
     final dio = Dio(
       BaseOptions(
@@ -42,8 +46,15 @@ abstract class RegisterModule {
         tokenStorage: tokenStorage,
         baseUrl: AppConfig.baseUrl,
         deviceInfoService: deviceInfoService,
+        onSessionExpired: () => sessionExpiredController.add(null)
       ),
     );
     return dio;
   }
+
+  @Named('sessionExpiredController')
+  @lazySingleton
+  StreamController<void> get sessionExpiredController =>
+      StreamController<void>.broadcast();
 }
+
