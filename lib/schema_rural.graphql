@@ -1,0 +1,56 @@
+type HostDashboardSummary {
+  totalProperties: Int!
+  activeListings: Int!
+  propertyTrend: TrendData!
+  listingTrend: TrendData!
+  draftLodges: [DraftLodgeItem!]!
+
+  """
+  Bookings awaiting the host's confirmation.
+  """
+  pendingBookings: Int!
+
+  """
+  Confirmed or checked-in bookings whose stay begins today (Cambodia time).
+  """
+  todayCheckIns: Int!
+
+  """
+  Checked-in or checked-out bookings whose stay ends today (Cambodia time).
+  """
+  todayCheckOuts: Int!
+
+  """
+  Active listings with a guest staying tonight (confirmed or checked-in booking, Cambodia time).
+  """
+  occupiedListings: Int!
+
+  """
+  Share of active listings occupied tonight, as a percentage from 0 to 100
+  rounded to 2 decimals. 0 when there are no active listings.
+  """
+  occupancyRate: Float!
+
+  """
+  Occupancy Overview (Summary tab): booked vs. available nights of the active listings for the last `months`
+  calendar months (Cambodia time, current month last, clamped to 1–12) and per listing for the current month.
+  Only computed when selected.
+  """
+  occupancyOverview(months: Int = 6): HostOccupancyOverview!
+}
+
+type TrendData {
+  currentCount: Int!
+  previousCount: Int!
+  percentageChange: Float!
+  trend: String!
+}
+
+type DraftLodgeItem {
+  id: ID!
+  type: String!
+  title: String!
+  completion: Int!
+  lastUpdated: String!
+  requiredFields: [String!]!
+}

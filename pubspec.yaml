@@ -26,6 +26,7 @@ dependencies:
   ferry: ^0.16.1+2
   gql_http_link: ^1.2.0
   injectable: ^3.0.0
+  flutter_dotenv: ^6.0.2
 
 dev_dependencies:
   flutter_test:
@@ -40,5 +41,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - .env
     - assets/
     - assets/icons/
