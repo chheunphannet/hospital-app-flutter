@@ -5,6 +5,7 @@ import 'package:hospital_app/common/di/get_it_init.dart';
 import 'package:hospital_app/common/widgets/custom_app_bar.dart';
 import 'package:hospital_app/features/auth/bloc/auth_bloc.dart';
 import 'package:hospital_app/features/auth/bloc/auth_event.dart';
+import 'package:hospital_app/features/auth/presentation/pages/glassmorphism_bottom_nav.dart';
 import 'package:hospital_app/features/auth/presentation/pages/graphql_postman_page.dart';
 import 'package:hospital_app/features/auth/presentation/pages/licese_page.dart';
 import 'package:hospital_app/features/auth/presentation/pages/login_page.dart';
@@ -58,7 +59,7 @@ final _routes = GoRouter(
           routes: [
             GoRoute(
               path: '/packages',
-              builder: (context, state) => const CapsulesPage(),
+              builder: (context, state) => const GlassmorphismBottomNavPage(),
             ),
           ],
         ),
@@ -66,8 +67,7 @@ final _routes = GoRouter(
           routes: [
             GoRoute(
               path: '/appointment',
-              builder: (context, state) =>
-                  const LicenseView(),
+              builder: (context, state) => const LicenseView(),
             ),
           ],
         ),
@@ -81,10 +81,7 @@ final _routes = GoRouter(
         ),
       ],
     ),
-    GoRoute(
-      path: '/login',
-      builder: (context, state) => const LoginPage(),
-    ),
+    GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
     GoRoute(
       path: '/register',
       builder: (context, state) => const RegisterPage(),
